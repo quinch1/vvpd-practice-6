@@ -27,3 +27,24 @@ def task16(matrix):
             row_numbers.append(index + 1)
 
     return row_numbers
+
+
+def task30(matrix):
+    size = len(matrix)
+
+    if len(matrix[0]) != size:
+        raise ValueError('Для этой функции нужен квадратный массив.')
+
+    result = []
+
+    for row_index in range(size):
+        new_row = []
+
+        for col_index in range(size):
+            old_row = size - 1 - col_index
+            old_col = size - 1 - row_index
+            new_row.append(matrix[old_row][old_col])
+
+        result.append(new_row)
+
+    return result
