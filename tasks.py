@@ -48,3 +48,17 @@ def task30(matrix):
         result.append(new_row)
 
     return result
+
+
+def task31(matrix):
+    total = 0
+
+    for row in matrix:
+        if 0 in row:
+            continue
+
+        for value in row:
+            if value > 0:
+                total += value
+
+    return total
