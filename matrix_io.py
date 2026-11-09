@@ -26,3 +26,14 @@ def create_random(height, width):
         matrix.append(row)
 
     return matrix
+
+
+def show_matrix(matrix):
+    if not matrix or not matrix[0]:
+        print('Массив пуст.')
+        return
+
+    for row in matrix:
+        for value in row:
+            print(f'{value:g}', end=' ')
+        print()
