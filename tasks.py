@@ -62,3 +62,31 @@ def task31(matrix):
                 total += value
 
     return total
+
+
+def task32(matrix):
+    min_value = matrix[0][0]
+    min_row = 0
+    min_col = 0
+
+    for row_index in range(len(matrix)):
+        for col_index in range(len(matrix[row_index])):
+            if matrix[row_index][col_index] < min_value:
+                min_value = matrix[row_index][col_index]
+                min_row = row_index
+                min_col = col_index
+
+    result = []
+
+    for row_index in range(len(matrix)):
+        if row_index == min_row:
+            continue
+
+        new_row = []
+        for col_index in range(len(matrix[row_index])):
+            if col_index != min_col:
+                new_row.append(matrix[row_index][col_index])
+
+        result.append(new_row)
+
+    return min_row + 1, min_col + 1, result
