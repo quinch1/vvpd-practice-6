@@ -17,3 +17,13 @@ def task14(matrix):
         result.append(new_row)
 
     return result
+
+
+def task16(matrix):
+    row_numbers = []
+
+    for index in range(len(matrix)):
+        if 10 in matrix[index]:
+            row_numbers.append(index + 1)
+
+    return row_numbers
